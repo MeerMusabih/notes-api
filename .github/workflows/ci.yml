@@ -40,4 +40,4 @@ jobs:
         run: ruff format --check .
 
       - name: Run the test suite
-        run: pytest -q
+        run: python -m pytest
