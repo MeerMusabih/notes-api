@@ -29,7 +29,7 @@ def list_notes() -> list[Note]:
 
 @app.get("/notes/search", response_model=list[Note])
 def search_notes(
-    q: str = Query(..., min_length=1, max_length=200, description="Text to look for")
+    q: str = Query(..., min_length=1, max_length=200, description="Text to look for"),
 ) -> list[Note]:
     """Search notes by title or content (case-insensitive).
 

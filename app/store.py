@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import threading
 import uuid
-from typing import Optional
 
 from .models import Note, NoteCreate
 
@@ -54,7 +53,7 @@ class NoteStore:
         total = sum(len(note.title) + len(note.content) for note in notes)
         return len(notes), total
 
-    def get(self, note_id: str) -> Optional[Note]:
+    def get(self, note_id: str) -> Note | None:
         with self._lock:
             return self._notes.get(note_id)
 
