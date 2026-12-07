@@ -2,7 +2,7 @@
 
 from fastapi import FastAPI, HTTPException, Query, status
 
-from .models import Note, NoteCreate
+from .models import Note, NoteCreate, NoteStats
 from .store import NoteStore
 
 app = FastAPI(title="Notes API", version="0.1.0")
@@ -37,6 +37,13 @@ def search_notes(
     matched first instead of being treated as a note id.
     """
     return store.search(q)
+
+
+@app.get("/notes/stats", response_model=NoteStats)
+def note_stats() -> NoteStats:
+    """Return aggregate counts for the notes currently stored."""
+    count, total_characters = store.stats()
+    return NoteStats(count=count, total_characters=total_characters)
 
 
 @app.get("/notes/{note_id}", response_model=Note)
