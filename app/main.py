@@ -1,6 +1,6 @@
 """FastAPI application exposing the notes API."""
 
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI, HTTPException, Query, status
 
 from .models import Note, NoteCreate
 from .store import NoteStore
@@ -25,6 +25,18 @@ def create_note(payload: NoteCreate) -> Note:
 def list_notes() -> list[Note]:
     """Return every stored note."""
     return store.list()
+
+
+@app.get("/notes/search", response_model=list[Note])
+def search_notes(
+    q: str = Query(..., min_length=1, max_length=200, description="Text to look for")
+) -> list[Note]:
+    """Search notes by title or content (case-insensitive).
+
+    Declared before ``/notes/{note_id}`` so that the literal path segment is
+    matched first instead of being treated as a note id.
+    """
+    return store.search(q)
 
 
 @app.get("/notes/{note_id}", response_model=Note)
