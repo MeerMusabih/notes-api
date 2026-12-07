@@ -6,6 +6,8 @@ only in process memory, which is fine for a demo service and keeps the
 container tiny.
 """
 
+from __future__ import annotations
+
 import threading
 import uuid
 from typing import Optional
@@ -29,6 +31,21 @@ class NoteStore:
     def list(self) -> list[Note]:
         with self._lock:
             return list(self._notes.values())
+
+    def search(self, query: str) -> list[Note]:
+        """Return notes whose title or content contains ``query``.
+
+        Matching is case-insensitive and deliberately simple: it is a
+        substring check rather than a tokenised full-text search, which is
+        enough for a demo service.
+        """
+        needle = query.casefold()
+        with self._lock:
+            return [
+                note
+                for note in self._notes.values()
+                if needle in note.title.casefold() or needle in note.content.casefold()
+            ]
 
     def get(self, note_id: str) -> Optional[Note]:
         with self._lock:
