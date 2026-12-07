@@ -47,6 +47,13 @@ class NoteStore:
                 if needle in note.title.casefold() or needle in note.content.casefold()
             ]
 
+    def stats(self) -> tuple[int, int]:
+        """Return ``(note_count, total_characters)`` for the current store."""
+        with self._lock:
+            notes = list(self._notes.values())
+        total = sum(len(note.title) + len(note.content) for note in notes)
+        return len(notes), total
+
     def get(self, note_id: str) -> Optional[Note]:
         with self._lock:
             return self._notes.get(note_id)

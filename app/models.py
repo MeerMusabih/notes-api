@@ -16,3 +16,10 @@ class Note(BaseModel):
     id: str = Field(..., description="Server generated identifier")
     title: str
     content: str
+
+
+class NoteStats(BaseModel):
+    """Aggregate figures about the notes currently stored."""
+
+    count: int = Field(..., ge=0, description="Number of notes")
+    total_characters: int = Field(..., ge=0, description="Characters across all titles and contents")
