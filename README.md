@@ -1,5 +1,7 @@
 # Notes API
 
+[![CI](https://github.com/MeerMusabih/notes-api/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MeerMusabih/notes-api/actions/workflows/ci.yml)
+
 A tiny REST service for creating and managing short notes with full-text search and usage statistics. It exists to be a
 realistic-but-small application around which a full CI/CD pipeline can be built:
 unit tests, linting, coverage, Docker images, load tests and staged deployments.
@@ -69,6 +71,23 @@ app/
   surface as `422` responses.
 - Search is a case-insensitive substring match over title and content; it does
   not tokenise words or rank results.
+
+## Development
+
+Install the test and lint tooling, then run the checks that CI runs:
+
+```bash
+pip install -r requirements-dev.txt
+
+ruff check .          # lint
+ruff format --check . # formatting
+pytest -q             # tests
+```
+
+The test suite covers the storage layer directly and every HTTP endpoint through
+FastAPI's `TestClient`, including edge cases (empty and whitespace-only titles,
+maximum lengths, unicode, special characters) and error cases (422 validation
+failures and 404s).
 
 ## License
 
