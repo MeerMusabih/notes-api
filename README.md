@@ -1,7 +1,8 @@
 # Notes API
 
-A tiny REST service for creating and managing short notes. It exists to be a
-realistic-but-small application around which a full CI/CD pipeline can be built:
+A tiny REST service for creating and managing short notes with full-text search.
+It exists to be a realistic-but-small application around which a full CI/CD
+pipeline can be built:
 unit tests, linting, coverage, Docker images, load tests and staged deployments.
 
 The whole service is a single Python process with an in-memory store, so it
@@ -52,7 +53,6 @@ curl http://localhost:8000/notes/stats
 ```
 
 ## Project layout
-
 ```
 app/
   main.py     # FastAPI routes
@@ -67,6 +67,8 @@ app/
 - Titles are required and limited to 200 characters; content is optional and
   limited to 10,000 characters. Both limits are enforced by Pydantic and
   surface as `422` responses.
+- Search is a case-insensitive substring match over title and content; it does
+  not tokenise words or rank results.
 
 ## License
 
