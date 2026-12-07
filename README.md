@@ -14,6 +14,7 @@ starts in under a second and needs no database or external services.
 | GET    | `/health`          | Liveness probe                               | `200`   | –      |
 | POST   | `/notes`           | Create a note (`title`, optional `content`)  | `201`   | `422`  |
 | GET    | `/notes`           | List all notes                               | `200`   | –      |
+| GET    | `/notes/search?q=` | Search title and content, case-insensitive   | `200`   | `422`  |
 | GET    | `/notes/{note_id}` | Fetch one note                               | `200`   | `404`  |
 | DELETE | `/notes/{note_id}` | Delete one note                              | `204`   | `404`  |
 
@@ -45,6 +46,7 @@ curl -X POST http://localhost:8000/notes \
      -H "Content-Type: application/json" \
      -d '{"title": "First note", "content": "Hello CI/CD"}'
 curl http://localhost:8000/notes
+curl "http://localhost:8000/notes/search?q=hello"
 ```
 
 ## Project layout
