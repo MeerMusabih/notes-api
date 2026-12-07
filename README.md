@@ -1,8 +1,7 @@
 # Notes API
 
-A tiny REST service for creating and managing short notes with full-text search.
-It exists to be a realistic-but-small application around which a full CI/CD
-pipeline can be built:
+A tiny REST service for creating and managing short notes with full-text search and usage statistics. It exists to be a
+realistic-but-small application around which a full CI/CD pipeline can be built:
 unit tests, linting, coverage, Docker images, load tests and staged deployments.
 
 The whole service is a single Python process with an in-memory store, so it
@@ -53,7 +52,8 @@ curl http://localhost:8000/notes/stats
 ```
 
 ## Project layout
-```
+
+```text
 app/
   main.py     # FastAPI routes
   models.py   # Request/response models
